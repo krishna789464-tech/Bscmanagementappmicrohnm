@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Student Portal - Enterprise Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Google Sans Text & Google Sans Font Stack Import */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Google Sans Text', 'Google Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            transition: font-size 0.2s, background-color 0.3s, color 0.3s;
+        }
+
+        .font-scale-100 { font-size: 100%; }
+        .font-scale-120 { font-size: 115%; }
+        .font-scale-140 { font-size: 130%; }
+
+        .bg-light-theme {
+            background: linear-gradient(rgba(241, 245, 249, 0.45), rgba(241, 245, 249, 0.45)), 
+                        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .bg-dark-theme {
+            background: linear-gradient(rgba(11, 15, 25, 0.75), rgba(11, 15, 25, 0.75)), 
+                        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Cinematic intro overlay styles */
+        @keyframes scaleUpText { 
+            0% { transform: scale(0.85); opacity: 0; filter: blur(10px); } 
+            30% { opacity: 1; filter: blur(0px); } 
+            100% { transform: scale(1.05); opacity: 1; } 
+        }
+        @keyframes growBar { to { width: 280px; } }
+        @keyframes fadeInPortal { to { opacity: 1; } }
+        @keyframes fadeOutWindow { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+        #animation-overlay {
+            animation: fadeOutWindow 1s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+            animation-delay: 4.5s;
+        }
+        .welcome-text {
+            animation: scaleUpText 2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+        }
+        .sub-bar {
+            width: 0;
+            animation: growBar 1.2s ease-out forwards;
+            animation-delay: 0.6s;
+        }
+        .portal-text {
+            opacity: 0;
+            animation: fadeInPortal 1.2s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+    </style>
+</head>
+<body id="body-root" class="bg-light-theme text-slate-900 dark:text-slate-100 font-scale-100 min-h-screen transition-all">
+
+    <!-- INTRO CHIME AUDIO ELEMENT (Ensure your sound file is named intro_sound.mp3 in the same directory) -->
+    <audio id="intro-audio" src="intro_sound.mp3" preload="auto"></audio>
+
+    <!-- CINEMATIC INTRO OVERLAY (GOOGLE WORKSPACE x MICROHNM COLLAB) -->
+    <div id="animation-overlay" class="fixed inset-0 bg-gradient-to-br from-[#070b13] via-[#0f172a] to-[#020617] flex justify-center items-center z-[999999] overflow-hidden">
+        <div class="text-center flex flex-col items-center px-4">
+            <div class="welcome-text flex flex-col items-center gap-6">
+                <!-- COLLABORATION LOGOS CONTAINER -->
+                <div class="flex items-center gap-4 md:gap-6 flex-wrap justify-center">
+                    
+                    <!-- GOOGLE WORKSPACE LOGO (Colourful G) -->
+                    <div class="flex items-center gap-2.5 bg-white/5 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+                        <span class="text-3xl md:text-4xl font-extrabold select-none tracking-tighter">
+                            <span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span><span class="text-[#FBBC05]">o</span><span class="text-[#4285F4]">g</span><span class="text-[#34A853]">l</span><span class="text-[#EA4335]">e</span>
+                        </span>
+                        <span class="text-white font-medium text-base md:text-lg tracking-tight">Workspace</span>
+                    </div>
+
+                    <!-- CROSS ICON -->
+                    <span class="text-slate-500 font-bold text-lg md:text-xl">×</span>
+
+                    <!-- MICROHNM TECHNOLOGIES LOGO (Blue Tech Logo) -->
+                    <div class="flex items-center gap-3 bg-white/5 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+                        <!-- Stylized Blue Tech Icon -->
+                        <div class="flex items-center justify-center bg-blue-600/20 text-blue-400 p-1.5 rounded-xl border border-blue-500/30">
+                            <i data-lucide="cpu" class="w-6 h-6 text-blue-500 animate-spin" style="animation-duration: 8s;"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-blue-400 font-extrabold text-sm md:text-base block leading-none">MICROHNM</span>
+                            <span class="text-[9px] text-slate-400 tracking-widest font-bold uppercase leading-none">Technologies</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-bar h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 my-4 shadow-[0_0_20px_rgba(59,130,246,0.5)]"></div>
+
+                <h2 class="portal-text text-2xl md:text-3xl font-extrabold text-white tracking-widest uppercase">
+                    STUDENT PORTAL
+                </h2>
+                <p class="portal-text text-xs tracking-widest text-slate-400 uppercase font-light mt-1">
+                    Lucknow University Affiliation Network
+                </p>
+            </div>
+        </div>
+        <button onclick="skipAnimation()" class="absolute bottom-10 right-10 text-xs tracking-widest text-slate-400 hover:text-white border border-slate-700 hover:border-slate-500 px-4 py-2 rounded-full transition-all">
+            SKIP INTRO
+        </button>
+    </div>
+
+    <!-- STUDENT LOGIN CONTAINER -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white/90 dark:bg-slate-900/95 backdrop-blur-md p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="inline-flex bg-blue-600 text-white p-3 rounded-2xl shadow-md">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-xl font-black text-slate-800 dark:text-white">Student Login</h2>
+                <p class="text-xs text-slate-400">Please authenticate with your Enrollment credentials to continue</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Enrollment Number</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i data-lucide="user" class="w-4 h-4"></i></span>
+                        <input type="text" id="login-enrollment" placeholder="e.g. LKU202601" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Password</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i data-lucide="key-round" class="w-4 h-4"></i></span>
+                        <input type="password" id="login-password" placeholder="••••••••" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                    </div>
+                    <span class="text-[10px] text-slate-400 block mt-1">Default Password is <strong class="text-blue-600">bsc@12</strong></span>
+                </div>
+
+                <div id="login-error-msg" class="hidden text-xs text-red-500 font-semibold bg-red-500/10 p-2.5 rounded-lg border border-red-500/20">
+                    ❌ Invalid password. Use the default credential to log in.
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow transition">Login to Workspace</button>
+            </form>
+
+            <!-- LOGIN FOOTER BRANDING -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[10px] font-bold text-slate-400 dark:text-slate-500">
+                <span class="flex items-center gap-1">
+                    <span class="text-xs">🌐</span> Google Workspace
+                </span>
+                <span class="text-slate-300 dark:text-slate-800 font-normal">|</span>
+                <span class="flex items-center gap-1">
+                    <span class="text-xs">⚡</span> Microhnm Technologies
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN PORTAL WRAPPER (FLEXBOX ALIGNMENT FIXED) -->
+    <div id="portal-main-layout" class="hidden flex flex-col lg:flex-row min-h-screen">
+
+        <!-- LEFT SIDEBAR: DESKTOP ONLY -->
+        <aside class="hidden lg:flex flex-col w-80 shrink-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-r border-slate-200 dark:border-slate-800 p-6 shadow-lg space-y-6">
+            <div class="flex flex-col gap-2 pb-2 border-b border-slate-100 dark:border-slate-800/50">
+                <div class="flex items-center gap-2">
+                    <div class="bg-blue-600 text-white p-2 rounded-xl">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-md font-bold tracking-tight text-blue-900 dark:text-blue-400">LU B.Sc Hub</h2>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Enterprise Edition</span>
+                    </div>
+                </div>
+                
+                <!-- CO-BRANDING COLLABORATION BADGE -->
+                <div class="flex items-center justify-between bg-slate-100/80 dark:bg-slate-950/80 px-2.5 py-1.5 rounded-xl border border-slate-200/60 dark:border-slate-800/80 text-[10px] font-bold text-slate-600 dark:text-slate-400 mt-1">
+                    <span class="flex items-center gap-1">
+                        <span class="text-[11px]">🌐</span> Google Workspace
+                    </span>
+                    <span class="text-slate-300 dark:text-slate-800 font-normal">|</span>
+                    <span class="flex items-center gap-1">
+                        <span class="text-[11px]">⚡</span> Microhnm Technologies
+                    </span>
+                </div>
+            </div>
+
+            <!-- Profile card inside sidebar -->
+            <div class="p-4 bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-3">
+                <div class="flex items-center gap-2 border-b pb-2 dark:border-slate-800">
+                    <div class="bg-blue-500/10 text-blue-600 p-1.5 rounded-lg"><i data-lucide="user-check" class="w-4 h-4"></i></div>
+                    <div>
+                        <span id="display-sidebar-enrollment" class="text-xs font-bold text-slate-800 dark:text-slate-200 block">LKU202601</span>
+                        <span class="text-[9px] text-slate-400 block">Verified Student Account</span>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-[10px] text-slate-400 font-bold mb-1">Academic Track</label>
+                        <select onchange="onProfileChange()" id="sidebar-academic-track" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs rounded-lg p-2 focus:ring-1 focus:ring-blue-500 text-slate-800 dark:text-slate-200">
+                            <option value="B.Sc Geology Group">B.Sc Geology Group</option>
+                            <option value="B.Sc Physics Group">B.Sc Physics Group</option>
+                            <option value="B.Sc Mathematics Group">B.Sc Mathematics Group</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-400 font-bold mb-1">Current Semester</label>
+                        <select onchange="onProfileChange()" id="sidebar-current-semester" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs rounded-lg p-2 focus:ring-1 focus:ring-blue-500 text-slate-800 dark:text-slate-200">
+                            <option value="Semester I">Semester I</option>
+                            <option value="Semester II">Semester II</option>
+                            <option value="Semester III">Semester III</option>
+                            <option value="Semester IV">Semester IV</option>
+                            <option value="Semester V">Semester V</option>
+                            <option value="Semester VI">Semester VI</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Lists -->
+            <nav class="flex-grow space-y-1 overflow-y-auto pr-1">
+                <button onclick="switchTab('dashboard')" id="side-btn-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-blue-600 text-white"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard</button>
+                <button onclick="switchTab('college')" id="side-btn-college" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="university" class="w-4 h-4"></i> College Info Hub</button>
+                <button onclick="switchTab('ai')" id="side-btn-ai" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="bot" class="w-4 h-4"></i> Interactive AI Chatbot</button>
+                <button onclick="switchTab('planner')" id="side-btn-planner" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="calendar" class="w-4 h-4"></i> Study & Flashcards</button>
+                
+                <!-- NOTES CLOUD SHARE BUTTON -->
+                <button onclick="switchTab('share')" id="side-btn-share" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="folder-open" class="w-4 h-4"></i> Notes Share Hub</button>
+
+                <button onclick="switchTab('deep_search')" id="side-btn-deep_search" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="search" class="w-4 h-4"></i> Deep Search</button>
+                <button onclick="switchTab('news')" id="side-btn-news" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="newspaper" class="w-4 h-4"></i> University News</button>
+                <button onclick="switchTab('study')" id="side-btn-study" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="book-open" class="w-4 h-4"></i> Classrooms</button>
+                <button onclick="switchTab('perf')" id="side-btn-perf" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="pie-chart" class="w-4 h-4"></i> Performance Tool</button>
+                <button onclick="switchTab('focus')" id="side-btn-focus" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="timer" class="w-4 h-4"></i> Focus Engine</button>
+                <button onclick="switchTab('report')" id="side-btn-report" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"><i data-lucide="alert-octagon" class="w-4 h-4"></i> Report Issue</button>
+                
+                <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-red-500 hover:bg-red-500/10 transition-all"><i data-lucide="log-out" class="w-4 h-4"></i> Logout</button>
+            </nav>
+        </aside>
+
+        <!-- MOBILE TOP BAR -->
+        <div class="lg:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between z-50 shadow-sm">
+            <div class="flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="w-6 h-6 text-blue-600"></i>
+                <span id="display-mobile-title" class="font-bold text-slate-800 dark:text-white text-sm">LKU202601</span>
+            </div>
+            <button onclick="toggleMobileMenu()" class="p-2 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-700 dark:text-slate-200 focus:outline-none">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- MOBILE DRAWER OVERLAY -->
+        <div id="mobile-drawer" class="fixed inset-0 bg-slate-950/50 z-50 hidden transition-all duration-300">
+            <div class="w-72 bg-white dark:bg-slate-900 h-full p-5 flex flex-col justify-between shadow-xl">
+                <div>
+                    <div class="flex items-center justify-between border-b pb-4 mb-4">
+                        <span class="font-bold text-slate-800 dark:text-white">Navigation Menu</span>
+                        <button onclick="toggleMobileMenu()" class="text-slate-400"><i data-lucide="x"></i></button>
+                    </div>
+                    <nav class="space-y-1">
+                        <button onclick="switchTab('dashboard'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Dashboard</button>
+                        <button onclick="switchTab('college'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">College Info Hub</button>
+                        <button onclick="switchTab('ai'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Interactive Chatbot</button>
+                        <button onclick="switchTab('planner'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Study & Flashcards</button>
+                        
+                        <!-- MOBILE Notes share button -->
+                        <button onclick="switchTab('share'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">📂 Notes Share Hub</button>
+
+                        <button onclick="switchTab('deep_search'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Deep Search</button>
+                        <button onclick="switchTab('news'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">University News</button>
+                        <button onclick="switchTab('study'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Classrooms</button>
+                        <button onclick="switchTab('perf'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Performance Tool</button>
+                        <button onclick="switchTab('focus'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">Focus Engine</button>
+                        <button onclick="switchTab('report'); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2 text-sm font-semibold rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-red-500">Report Issue</button>
+                        
+                        <button onclick="handleLogout(); toggleMobileMenu();" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-red-500/10 text-red-500 mt-4">Logout</button>
+                    </nav>
+                </div>
+                <div class="border-t pt-4 space-y-3">
+                    <!-- MOBILE CO-BRANDING FOOTER -->
+                    <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-950 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800/80 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                        <span class="flex items-center gap-1">
+                            <span class="text-xs">🌐</span> Google Workspace
+                        </span>
+                        <span class="text-slate-300 dark:text-slate-800">|</span>
+                        <span class="flex items-center gap-1">
+                            <span class="text-xs">⚡</span> Microhnm Technologies
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block">Helpdesk Support</span>
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">krishna5689@outlook.in</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN LAYOUT WRAPPER FOR ACTUAL CONTENT -->
+        <div class="flex-grow flex flex-col min-w-0 max-w-full">
+            
+            <!-- CONTROLLER HEADER -->
+            <header class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <h1 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                         Lucknow University Affiliation Network
+                    </h1>
+                    <div class="flex items-center gap-2 flex-wrap text-xs text-slate-500 mt-1">
+                        <span>Verification Status: Verified B.Sc Regular Student Portal</span>
+                        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+                        <span class="flex items-center gap-1 bg-white/60 dark:bg-slate-900/60 px-2 py-0.5 rounded-md border border-slate-200/80 dark:border-slate-800/80 font-semibold text-[10px] text-slate-600 dark:text-slate-400">
+                            <span>🌐</span> Google Workspace
+                        </span>
+                        <span class="flex items-center gap-1 bg-white/60 dark:bg-slate-900/60 px-2 py-0.5 rounded-md border border-slate-200/80 dark:border-slate-800/80 font-semibold text-[10px] text-slate-600 dark:text-slate-400">
+                            <span>⚡</span> Microhnm Technologies
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 flex-wrap sm:flex-nowrap w-full md:w-auto">
+                    <div class="text-left md:text-right">
+                        <span id="date-part" class="text-xs font-medium text-slate-600 dark:text-slate-400">📅 Loading Date...</span>
+                        <span id="time-part" class="text-xs font-bold text-blue-600 dark:text-blue-400 ml-2">🕒 Loading Time...</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="theme-selector" onchange="toggleTheme(this.value)" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs rounded-lg p-2 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                            <option value="light">☀️ Light</option>
+                            <option value="dark">🌙 Dark</option>
+                        </select>
+                        <select id="font-selector" onchange="scaleFont(this.value)" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs rounded-lg p-2 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                            <option value="100">🔍 100%</option>
+                            <option value="120">🔍 120%</option>
+                            <option value="140">🔍 140%</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- INNER MAIN CONTENT WORKSPACE -->
+            <div class="p-6 flex-grow space-y-6 overflow-y-auto">
+
+                <!-- TAB: DASHBOARD -->
+                <section id="tab-content-dashboard" class="space-y-6">
+                    <div class="bg-gradient-to-r from-blue-700 to-indigo-600 text-white p-6 rounded-3xl shadow-md">
+                        <h2 class="text-2xl font-bold">B.Sc Student Management Workspace</h2>
+                        <p class="text-sm mt-1 opacity-90 max-w-2xl">
+                            Central digital control terminal for classroom materials, analytical metrics prediction, study pacing, and technical support escalation networks.
+                        </p>
+                    </div>
+
+                    <!-- STATISTICS CLUSTERS -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-center shadow-sm">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Cohort</span>
+                            <h3 class="text-xl md:text-2xl font-black text-blue-600 dark:text-blue-400 mt-1">1,250</h3>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-center shadow-sm">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Courses</span>
+                            <h3 class="text-xl md:text-2xl font-black text-green-600 dark:text-green-400 mt-1">18</h3>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-center shadow-sm">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Notices</span>
+                            <h3 class="text-xl md:text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">6</h3>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-center shadow-sm">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tasks Complete</span>
+                            <h3 id="task-completion-stat" class="text-xl md:text-2xl font-black text-purple-600 dark:text-purple-400 mt-1">0%</h3>
+                        </div>
+                    </div>
+
+                    <!-- SPLIT CONTENT PANELS -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Left Panel: Profile Briefing & Interactive Tasks -->
+                        <div class="md:col-span-2 space-y-6">
+                            <!-- UPGRADED BRIEFING: INTEGRATED PERPLEXITY AI SEARCH -->
+                            <div class="bg-blue-500/10 dark:bg-blue-900/20 p-5 rounded-2xl border border-blue-200 dark:border-blue-800/50">
+                                <h4 class="text-xs font-bold text-blue-800 dark:text-blue-300 flex items-center gap-1.5 mb-2 uppercase tracking-widest">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500 animate-pulse"></i> Live Heuristics AI Auto-Pilot
+                                </h4>
+                                <div id="ai-study-briefing" class="text-sm text-slate-700 dark:text-slate-300 space-y-2 leading-relaxed"></div>
+                            </div>
+
+                            <!-- Interactive Task Management -->
+                            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                                <div class="flex justify-between items-center flex-wrap gap-2">
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                                        <i data-lucide="check-square" class="text-blue-600"></i> Interactive Study Planner Tasklist
+                                    </h4>
+                                    <!-- Automation status tag -->
+                                    <span class="bg-purple-100 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                                        <span class="h-1.5 w-1.5 bg-purple-500 rounded-full animate-ping"></span> AI Auto-Generated
+                                    </span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <input type="text" id="new-task-desc" placeholder="e.g., Draw Pleochroism structural mapping diagrams" class="flex-grow bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-800 dark:text-slate-200">
+                                    <button onclick="addDashboardTask()" class="px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold">Add Task</button>
+                                </div>
+                                <ul id="task-list" class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                                    <!-- Dynamic elements go here -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Core Actions & Handshakes -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 pb-1 uppercase tracking-wider">⚡ Core Modules</h4>
+                            <button onclick="alert('Module Integration: Connecting to Live Attendance Service...')" class="w-full text-left px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition flex justify-between items-center shadow-sm">
+                                <span>📋 Live Attendance Tracker</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                            <button onclick="alert('Module Integration: Opening Assignment Log...')" class="w-full text-left px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition flex justify-between items-center shadow-sm">
+                                <span>📝 Assignment Log</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                            <button onclick="alert('Module Integration: Launching Official Campus Schedule...')" class="w-full text-left px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition flex justify-between items-center shadow-sm">
+                                <span>📅 Academic Calendar</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                            <button onclick="alert('Module Integration: Loading Cumulative Examination Reports...')" class="w-full text-left px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/80 transition flex justify-between items-center shadow-sm">
+                                <span>📊 Examination Reports</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: COLLEGE INFO HUB -->
+                <section id="tab-content-college" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">🏫 College Information & ERP Gateway</h2>
+                        <p class="text-xs text-slate-400 mt-1">Direct pipelines to campus notice desks, unified ledger lookups, and academic fee clearance terminals.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Fee Clearance Box -->
+                        <div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl flex flex-col justify-between min-h-[250px] shadow-sm">
+                            <div>
+                                <h3 class="text-base font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1.5"><i data-lucide="credit-card"></i> Transactions & Fee Clearance</h3>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                                    Track ledger adjustments or execute runtime registration charges. Access the external cloud terminals below to verify current financial clearings or clear backlogs.
+                                </p>
+                            </div>
+                            <div class="mt-6 space-y-2">
+                                <a href="https://erpweb.bsnvpgcollege.co.in/transaction-search" target="_blank" class="block text-center px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200 rounded-xl transition">💳 Go to Transaction Search Terminal</a>
+                                <a href="https://erpweb.bsnvpgcollege.co.in/paycoursefees" target="_blank" class="block text-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-xs font-medium text-white rounded-xl transition">💵 Process & Pay Course Fees Online</a>
+                            </div>
+                        </div>
+
+                        <!-- Notices Dashboard Box -->
+                        <div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl flex flex-col justify-between min-h-[250px] shadow-sm">
+                            <div>
+                                <h3 class="text-base font-bold text-orange-600 dark:text-orange-400 flex items-center gap-1.5"><i data-lucide="megaphone"></i> Institutional Notice Dashboard</h3>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                                    Access formal administrative directives, mid-term evaluation plans, and departmental announcements directly via the college's public communication network stack.
+                                </p>
+                                <span class="mt-4 inline-block text-[10px] font-semibold px-2.5 py-1 rounded-md bg-orange-100 dark:bg-orange-950/40 text-orange-800 dark:text-orange-300 uppercase tracking-wide">📢 Verified Structural Pipeline</span>
+                            </div>
+                            <div class="mt-6">
+                                <a href="https://bsnvpgcollege.ac.in/NoticeHome.aspx?Type=Notice" target="_blank" class="block text-center px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-xs font-medium text-white rounded-xl transition">📢 Launch Official Notice Board Terminal</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: INTERACTIVE AI CHATBOT -->
+                <section id="tab-content-ai" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">🤖 Perplexity AI & Chat Terminal</h2>
+                        <p class="text-xs text-slate-400 mt-1">Simulated local assistance interface with custom routing to Perplexity deep science engine indexes.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Chat Dialog Window -->
+                        <div class="md:col-span-2 flex flex-col h-[400px] border border-slate-200 dark:border-slate-800 rounded-3xl bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+                            <div class="bg-blue-500 text-white px-4 py-3 flex justify-between items-center shrink-0">
+                                <span class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="bot"></i> Live Local Assistant</span>
+                                <span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Heuristics Engine</span>
+                            </div>
+                            <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs">
+                                <div class="flex items-start gap-2 max-w-[80%]">
+                                    <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl text-slate-700 dark:text-slate-300 rounded-tl-none">
+                                        Hello! I am your Academic Advisor. Ask me anything about Geology, Physics, or Mathematics syllabus chapters.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex gap-2 shrink-0">
+                                <input type="text" id="chat-input" placeholder="Type structural geology or mathematics queries..." onkeydown="if(event.key === 'Enter') sendChatMessage()" class="flex-grow bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                                <button onclick="sendChatMessage()" class="bg-blue-600 hover:bg-blue-700 text-white p-2.5 rounded-xl transition flex justify-center items-center"><i data-lucide="send" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Perplexity research index bridge wrapper -->
+                        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl flex flex-col justify-between shadow-sm">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5"><i data-lucide="search" class="text-blue-600"></i> Perplexity Live Bridge</h3>
+                                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                    Forward queries directly to the Perplexity AI deep-science crawler engine to get peer-reviewed annotations.
+                                </p>
+                            </div>
+                            <div class="space-y-3 mt-6">
+                                <input type="text" id="perplexity-search-query" placeholder="e.g., Difference between Folds and Faults" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-800 dark:text-slate-200">
+                                <button onclick="launchPerplexitySearch()" class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition">Open in Perplexity</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: AI STUDY PLANNER & FLASHCARDS (JOTFORM AI AGENT MOUNTED PRIMARY WORKSPACE) -->
+                <section id="tab-content-planner" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">📚 Jotform AI Study Planner & Flashcards</h2>
+                        <p class="text-xs text-slate-400 mt-1">Generate dynamic notes, study guides, and flashcard directories interactively using Jotform AI.</p>
+                    </div>
+
+                    <!-- PRIMARY INTERFACE: JOTFORM AI LEARNING WORKSPACE -->
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
+                        <div class="bg-blue-600 text-white px-5 py-3 flex justify-between items-center shrink-0">
+                            <span class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="bot"></i> Active Jotform AI Agent Workspace</span>
+                            <span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Online & Fully Functional</span>
+                        </div>
+                        <div class="w-full min-h-[520px]">
+                            <iframe src="https://agent.jotform.com/019e014489347343a7b79be9c9855b48569e" class="w-full min-h-[520px] border-0" allow="microphone"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- COMPLEMENTARY FEATURE: OFFLINE LOCAL STUDY TOOL -->
+                    <div class="border-t border-slate-200 dark:border-slate-800 pt-6 space-y-6">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">📴 Local Study Tool (Offline Fallback)</h3>
+                            <p class="text-xs text-slate-400 mt-1">Practice offline structural science flashcards or generate offline fallback guidelines.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Local Parameters -->
+                            <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm space-y-4">
+                                <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wide">Revision Parameters</h4>
+                                <div>
+                                    <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Enter Topic Name</label>
+                                    <input type="text" id="planner-topic" placeholder="e.g., Optical Mineralogy" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-800 dark:text-slate-200 focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Study Mode</label>
+                                    <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300 mt-2">
+                                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="study_mode" value="Summarized Notes" checked> Summarized Notes</label>
+                                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="study_mode" value="Practice Quiz"> Practice Quiz</label>
+                                        <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="study_mode" value="Concept Revision"> Concept Revision</label>
+                                    </div>
+                                </div>
+                                <button onclick="generateStudyPack()" class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition">Generate offline notes</button>
+                            </div>
+
+                            <!-- Interactive Flashcard Widget -->
+                            <div class="md:col-span-2 p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wide">Physical Science Flashcards</h4>
+                                    <span class="text-[10px] bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-300 font-bold px-2.5 py-1 rounded-md">Click Card to Flip</span>
+                                </div>
+                                <div onclick="flipFlashcard()" class="cursor-pointer min-h-[140px] flex items-center justify-center p-6 border border-dashed border-blue-300 dark:border-blue-800 rounded-2xl bg-blue-50/50 dark:bg-blue-950/25 text-center transition-all transform duration-300 active:scale-95">
+                                    <p id="flashcard-text" class="text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+                                </div>
+                                <div class="flex justify-between items-center mt-3">
+                                    <button onclick="prevFlashcard()" class="p-2 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                                    <span id="flashcard-indicator" class="text-xs text-slate-400 font-bold">1 / 3</span>
+                                    <button onclick="nextFlashcard()" class="p-2 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output Wrapper -->
+                        <div id="planner-output-wrapper" class="hidden p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm">
+                            <h4 class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-xs uppercase tracking-wide"><i data-lucide="check-circle" class="text-green-600"></i> Local Revision output</h4>
+                            <div id="planner-output" class="text-xs text-slate-600 dark:text-slate-400 space-y-2 whitespace-pre-line mt-3 leading-relaxed"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: NOTES SHARE HUB (CLOUD DRIVEN) -->
+                <section id="tab-content-share" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">📂 Shared Cloud Notes Stack</h2>
+                        <p class="text-xs text-slate-400 mt-1">Upload and share notes globally with fellow students. Files up to 1 GB are supported 100% free.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- File Upload Card -->
+                        <div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm space-y-4 h-fit">
+                            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                                <i data-lucide="upload-cloud" class="text-blue-600 animate-bounce"></i> Upload to Cloud
+                            </h3>
+                            
+                            <form id="file-upload-form" onsubmit="uploadSharedFile(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Document Title / Subject</label>
+                                    <input type="text" id="share-file-title" placeholder="e.g., Crystallography Lab Manual" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none text-slate-800 dark:text-slate-200">
+                                </div>
+                                
+                                <div class="border-2 border-dashed border-slate-200 dark:border-slate-800 hover:border-blue-500 rounded-2xl p-6 text-center cursor-pointer relative">
+                                    <input type="file" id="share-file-input" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                    <i data-lucide="file-text" class="w-8 h-8 mx-auto text-slate-400 mb-2"></i>
+                                    <span id="file-label" class="text-xs text-slate-500 block">Click or Drag & Drop File (Max 1 GB)</span>
+                                </div>
+                                
+                                <button type="submit" id="upload-submit-btn" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition">
+                                    Upload & Share Globally
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Shared Files List -->
+                        <div class="md:col-span-2 p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm space-y-4">
+                            <div class="flex justify-between items-center flex-wrap gap-2">
+                                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                                    <i data-lucide="files" class="text-blue-600"></i> Live Global Notes Stack
+                                </h3>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="loadSharedFiles()" class="p-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold transition flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Stack
+                                    </button>
+                                    <span id="shared-files-count" class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-md font-bold">0 Files</span>
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs text-slate-500 dark:text-slate-400">
+                                    <thead class="bg-slate-50 dark:bg-slate-950 text-[10px] font-bold uppercase text-slate-400">
+                                        <tr>
+                                            <th class="p-3">File Name & Title</th>
+                                            <th class="p-3">Uploaded By</th>
+                                            <th class="p-3">Size</th>
+                                            <th class="p-3 text-right">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="shared-files-table-body" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                        <!-- Dynamic items here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: DEEP SEARCH & VIDEO TERMINAL -->
+                <section id="tab-content-deep_search" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">🔍 Deep Search & Multimedia Research</h2>
+                        <p class="text-xs text-slate-400 mt-1">External routing portals directed toward advanced indexing frameworks.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- NotebookLM Card -->
+                        <div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl flex flex-col justify-between min-h-[260px] shadow-sm">
+                            <div>
+                                <h3 class="text-base font-bold text-blue-600 dark:text-blue-400">Google NotebookLM Workspace</h3>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                                    Establish direct secure endpoints to parsed scientific document libraries inside NotebookLM contexts. Maintain contextual indexes easily.
+                                </p>
+                                <span class="mt-4 inline-block text-[10px] font-semibold px-2.5 py-1 rounded-md bg-green-100 dark:bg-green-950/40 text-green-800 dark:text-green-300">🔗 CONNECTION HANDSHAKE ESTABLISHED</span>
+                            </div>
+                            <div class="mt-6">
+                                <a href="https://notebooklm.google.com/notebook/4865426e-ee8e-4256-956c-9f09f7c6c332?addSource=true" target="_blank" class="block text-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-xs font-medium text-white rounded-xl transition">🚀 Launch Connected NotebookLM Chat Session</a>
+                            </div>
+                        </div>
+
+                        <!-- YouTube Card -->
+                        <div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl flex flex-col justify-between min-h-[260px] shadow-sm">
+                            <div>
+                                <h3 class="text-base font-bold text-red-600 dark:text-red-400">YouTube Video Lecture Terminal</h3>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                                    Directly target verified educational playlists containing real lecture animations covering crystallography, real variables, or thermal mechanics.
+                                </p>
+                            </div>
+                            <div class="mt-6 space-y-3">
+                                <input type="text" id="youtube-query" placeholder="e.g., Crystallography Miller indices BSc lectures" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-800 dark:text-slate-200">
+                                <button onclick="launchYoutubeSearch()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 rounded-xl transition">📺 Launch Synchronized YouTube Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: UNIVERSITY NEWS -->
+                <section id="tab-content-news" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">📢 University Bulletins & Notices</h2>
+                        <p class="text-xs text-slate-400 mt-1">Retrieve certified announcement details from the Lucknow University index registries.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Database Fetching Frame -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">📰 News Feeds</h3>
+                            <button onclick="queryLiveDatabaseFeed()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Query Live Database Feed
+                            </button>
+                            
+                            <div id="notices-loading-spinner" class="hidden text-center py-6">
+                                <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                                <p class="text-[10px] text-slate-400 mt-2">Connecting index channels...</p>
+                            </div>
+
+                            <div id="notices-list" class="space-y-2">
+                                <p class="text-xs text-slate-400 italic">Click 'Query Live Database Feed' to fetch announcements.</p>
+                            </div>
+                        </div>
+
+                        <!-- Analytics Frame -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">🤖 Notice Analysis</h3>
+                            <div id="analysis-standby" class="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-center text-xs text-slate-400">
+                                Retrieve notice feed on the left to activate analysis tools.
+                            </div>
+                            <div id="analysis-ready-box" class="hidden space-y-3">
+                                <button onclick="analyzeNotices()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 rounded-xl transition">
+                                    Analyze Notice Context
+                                </button>
+                                <div id="notice-analysis-output" class="p-4 bg-blue-500/5 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-900/40 rounded-2xl text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: STUDY CLASSROOMS -->
+                <section id="tab-content-study" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">📚 Study Classrooms</h2>
+                        <p class="text-xs text-slate-400 mt-1">Access standardized lab syllabi index files, manually hosted materials, and virtual Google Classrooms.</p>
+                    </div>
+
+                    <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
+                        <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200">📖 Core Syllabi Handbooks & Virtual Classrooms</h4>
+                        <p class="text-xs text-slate-400 mt-1">Join the designated virtual classrooms below using the respective class codes to access resources and live notifications.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Geology Card -->
+                        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-sm">
+                            <div>
+                                <h5 class="font-bold text-slate-800 dark:text-slate-200 text-sm">Geology Lab Core</h5>
+                                <p class="text-xs text-slate-400 mt-1 leading-normal">Crystallography, Paleontology & Petrology indices.</p>
+                                <div class="mt-3 p-2 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800/80 rounded-lg text-center">
+                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold">CLASS CODE</span>
+                                    <span class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400">Direct Link Access</span>
+                                </div>
+                            </div>
+                            <a href="https://classroom.google.com/c/ODU0MzQ2NjI2MDQ2" target="_blank" class="text-center mt-4 w-full py-2 bg-blue-600 hover:bg-blue-700 text-[10px] font-bold text-white rounded-lg transition block">Open Google Classroom</a>
+                        </div>
+
+                        <!-- Physics Card -->
+                        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-sm">
+                            <div>
+                                <h5 class="font-bold text-slate-800 dark:text-slate-200 text-sm">Physics Lab Core</h5>
+                                <p class="text-xs text-slate-400 mt-1 leading-normal">Mechanics calibration records and optical systems.</p>
+                                <div class="mt-3 p-2 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800/80 rounded-lg text-center">
+                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold">CLASS CODE</span>
+                                    <span class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400">nnrmfdfv</span>
+                                </div>
+                            </div>
+                            <a href="https://classroom.google.com/c/ODYzNzg0MDg4MTAz" target="_blank" class="text-center mt-4 w-full py-2 bg-blue-600 hover:bg-blue-700 text-[10px] font-bold text-white rounded-lg transition block">Open Google Classroom</a>
+                        </div>
+
+                        <!-- Mathematics Card -->
+                        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col justify-between shadow-sm">
+                            <div>
+                                <h5 class="font-bold text-slate-800 dark:text-slate-200 text-sm">Mathematics Hub</h5>
+                                <p class="text-xs text-slate-400 mt-1 leading-normal">Real Analysis and limit matrices verification.</p>
+                                <div class="mt-3 p-2 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800/80 rounded-lg text-center">
+                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold">CLASS CODE</span>
+                                    <span class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400">waihq45h</span>
+                                </div>
+                            </div>
+                            <a href="https://classroom.google.com/c/ODY0MjAyMDI2MzI5" target="_blank" class="text-center mt-4 w-full py-2 bg-blue-600 hover:bg-blue-700 text-[10px] font-bold text-white rounded-lg transition block">Open Google Classroom</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: PERFORMANCE TOOLKIT -->
+                <section id="tab-content-perf" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">🧮 Performance Toolkit</h2>
+                        <p class="text-xs text-slate-400 mt-1">Estimate predicted academic score integrations cleanly.</p>
+                    </div>
+
+                    <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 border-b pb-2">📊 SGPA Predictor Engine</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Grade in Core Course 1 (e.g. Structural Geology / Mechanics)</label>
+                                <select id="sgpa-core-1" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs rounded-lg p-2.5 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-blue-500">
+                                    <option value="10">O (Outstanding)</option>
+                                    <option value="9">A+ (Excellent)</option>
+                                    <option value="8">A (Very Good)</option>
+                                    <option value="7">B+ (Good)</option>
+                                    <option value="6">B (Average)</option>
+                                    <option value="0">F (Fail)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Grade in Core Course 2 (e.g. Mineralogy / Math)</label>
+                                <select id="sgpa-core-2" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs rounded-lg p-2.5 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-blue-500">
+                                    <option value="10">O (Outstanding)</option>
+                                    <option value="9">A+ (Excellent)</option>
+                                    <option value="8">A (Very Good)</option>
+                                    <option value="7">B+ (Good)</option>
+                                    <option value="6">B (Average)</option>
+                                    <option value="0">F (Fail)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Grade in Practical / Lab Exams</label>
+                                <select id="sgpa-prac" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs rounded-lg p-2.5 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-blue-500">
+                                    <option value="10">O (Outstanding)</option>
+                                    <option value="9">A+ (Excellent)</option>
+                                    <option value="8">A (Very Good)</option>
+                                    <option value="7">B+ (Good)</option>
+                                    <option value="6">B (Average)</option>
+                                    <option value="0">F (Fail)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Grade in Minor Elective</label>
+                                <select id="sgpa-elective" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs rounded-lg p-2.5 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-blue-500">
+                                    <option value="10">O (Outstanding)</option>
+                                    <option value="9">A+ (Excellent)</option>
+                                    <option value="8">A (Very Good)</option>
+                                    <option value="7">B+ (Good)</option>
+                                    <option value="6">B (Average)</option>
+                                    <option value="0">F (Fail)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="calculateSGPA()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-xl transition mt-4">Calculate SGPA</button>
+
+                    <div id="sgpa-result-box" class="hidden p-5 bg-green-500/10 border border-green-200 dark:border-green-900/30 rounded-2xl mt-4">
+                        <span id="sgpa-output-text" class="text-xs font-bold text-green-800 dark:text-green-300"></span>
+                        <span class="block text-[10px] text-slate-400 mt-1">Disclaimer: This calculations acts as a heuristic simulation based on selected credit assignments.</span>
+                    </div>
+                </section>
+
+                <!-- TAB: FOCUS TIMER -->
+                <section id="tab-content-focus" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">⏱️ Focus Engine</h2>
+                        <p class="text-xs text-slate-400 mt-1">Work without distractions during core active study sessions.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2 space-y-4">
+                            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">⏲️ Pomodoro Session Timer</h3>
+                            <div class="space-y-2">
+                                <label class="block text-xs text-slate-500">Select Duration (Minutes): <span id="timer-val" class="font-bold text-blue-600">25</span></label>
+                                <input type="range" id="timer-duration" min="5" max="60" value="25" step="5" oninput="onTimerSliderChange(this.value)" class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl flex flex-col items-center justify-center shadow-sm">
+                                <div id="clock-display" class="text-5xl font-mono font-bold text-blue-600 dark:text-blue-400 my-4">25:00</div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 mb-6">
+                                    <div id="timer-progress" class="bg-blue-600 h-2 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <div class="flex gap-4 w-full">
+                                    <button onclick="startPomodoro()" class="w-1/2 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition">⏱️ Start Block</button>
+                                    <button onclick="stopPomodoro()" class="w-1/2 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl transition">🛑 Stand Down</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Audio panel -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">🎧 Minimal Ambience</h3>
+                            <div class="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl space-y-3 shadow-sm">
+                                <span class="text-xs font-semibold text-slate-500 flex items-center gap-1"><i data-lucide="music" class="w-3.5 h-3.5"></i> White Noise Player Placeholder</span>
+                                <audio controls class="w-full focus:outline-none">
+                                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                                </audio>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: REPORT ISSUE -->
+                <section id="tab-content-report" class="hidden space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">🚨 Administration & Bug Escalation Portal</h2>
+                        <p class="text-xs text-slate-400 mt-1">Direct communication pipeline to academic helpdesk and system administrators.</p>
+                    </div>
+
+                    <form id="escalation-form" onsubmit="handleEscalation(event)" class="space-y-4 p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Enrollment / Roll Number</label>
+                            <input type="text" id="report-roll" placeholder="e.g. LKU2026..." required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-800 dark:text-slate-200">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Issue Category</label>
+                            <select id="report-category" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs rounded-xl p-2.5 text-slate-800 dark:text-slate-200 focus:ring-1 focus:ring-blue-500">
+                                <option value="Registration Backlogs">Registration Backlogs</option>
+                                <option value="Fee Clearance Adjustments">Fee Clearance Adjustments</option>
+                                <option value="AI Module Bug">AI Module Bug</option>
+                                <option value="Notice Parsing Error">Notice Parsing Error</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Detailed Context of Issue</label>
+                            <textarea id="report-desc" rows="4" placeholder="Please describe your issue here..." required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-800 dark:text-slate-200"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded-xl transition shadow">Submit Formal Ticket</button>
+                    </form>
+
+                    <div id="report-success" class="hidden p-5 bg-green-500/10 border border-green-200 dark:border-green-900/30 rounded-3xl space-y-1">
+                        <h4 class="font-bold text-green-800 dark:text-green-300 text-sm">Ticket Logged Successfully</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">Administrative team has been dispatched to parse this issue.</p>
+                        <span class="block text-xs font-semibold text-blue-600 dark:text-blue-400 mt-2">Telemetry Payload Dispatched to: krishna5689@outlook.in</span>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CORE JS SCRIPTS -->
+    <script>
+        let activeScrapedNotices = [];
+        let pomodoroInterval = null;
+        let pomodoroSecondsLeft = 0;
+        let pomodoroTotalSeconds = 0;
+
+        // --- GLOBAL CLOUD FILE SHARING CONFIG ---
+        let sharedFiles = [];
+        // Public, registration-free Key-Value API endpoint on KVdb
+        const KVDB_DATABASE_URL = "https://kvdb.io/lku_bsc_hub_portal_storage_v1/shared_files";
+
+        // Base automated tasks storage matching groups & semesters
+        const syllabusTasksDatabase = {
+            "B.Sc Geology Group": {
+                "Semester I": ["Identify and draw isometric crystal hand specimens", "Review physical geology weathering models", "Verify Mineralogy laboratory protocols"],
+                "Semester II": ["Analyze optical properties of monoclinic crystals", "Draft strike and dip layout structures", "Practice mineral refraction calculation"],
+                "Semester III": ["Examine bivalve fossils structural details", "Study stratigraphic correlation models", "Plot stereographic structural networks"],
+                "Semester IV": ["Determine metamorphic index rock textures", "Identify igneous block fractures in specimens", "Calculate true vs apparent dip levels"],
+                "Semester V": ["Submit petrography thin section lab records", "Verify Lucknow University Economic Geology map indices", "Prepare crystallography symmetry index sheets"],
+                "Semester VI": ["Complete field geology final report log", "Draw ductile fold shear maps", "Submit mineral projection structures"]
+            },
+            "B.Sc Physics Group": {
+                "Semester I": ["Verify moment of inertia parameters experimentally", "Calibrate simple gravity pendulum logs", "Solve mechanics derivative proofs"],
+                "Semester II": ["Calibrate Carey Foster bridge networks", "Verify physical optics fringe distance", "Plot static electric potential paths"],
+                "Semester III": ["Run Michelson interferometer calibration equations", "Verify blackbody radiation spectrum profiles", "Solve thermodynamic variable limits"],
+                "Semester IV": ["Formulate electromagnetic wave propagation parameters", "Plot transistors dynamic feedback characteristics", "Solve quantum particle-in-a-box wavefunction"],
+                "Semester V": ["Analyze Helium-Neon laser beam divergence", "Map atomic hydrogen spectrum profiles", "Solve basic nuclear decay models"],
+                "Semester VI": ["Evaluate solid-state atomic packing factors", "Simulate Einstein relativity equations", "Solve statistical mechanics entropy models"]
+            },
+            "B.Sc Mathematics Group": {
+                "Semester I": ["Solve sequence convergence limits proofs", "Derive nth-order differential functions", "Sketch core hyperbolic curves"],
+                "Semester II": ["Integrate multi-variable vector boundary limits", "Verify matrix rank determinations", "Solve ordinary linear differential systems"],
+                "Semester III": ["Verify Riemann integration partition matrices", "Prove Cayley-Hamilton characteristic proofs", "Analyze cyclic group subgroup conditions"],
+                "Semester IV": ["Formulate wave partial differential parameters", "Solve Cauchy's complex residue integrations", "Verify metric spaces convergence metrics"],
+                "Semester V": ["Analyze ring theory ideals structure maps", "Execute linear programming simplex algorithm matrices", "Estimate numerical integration approximation errors"],
+                "Semester VI": ["Evaluate complex residues contour paths", "Map metric space homeomorphism structures", "Submit tensor coordinate transforms"]
+            }
+        };
+
+        // Tasks array populated automatically by AI
+        let dashboardTasks = [];
+
+        // Flashcards state
+        let flashcardsData = [
+            { q: "What is Pleochroism under optical mineralogy?", a: "The optic mineral phenomenon where a specimen appears to display different colors when observed at varying angles under Plane Polarized Light." },
+            { q: "Explain difference between Folds and Faults.", a: "Faults display brittle structural fractures containing active block displacement, whereas Folds display ductile bends representing structural wave curves." },
+            { q: "State Cayley-Hamilton Theorem.", a: "The fundamental theorem stating that every square matrix satisfies its own characteristic equation." }
+        ];
+        let currentFlashcardIdx = 0;
+        let flashcardFlipped = false;
+
+        // MP3 Error Tracking State
+        let audioFileError = false;
+        let audioPlayed = false;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initClock();
+            checkExistingSession(); 
+            updateFlashcardUI();
+
+            // Track if standard MP3 file fails to load
+            const audioEl = document.getElementById('intro-audio');
+            if (audioEl) {
+                audioEl.onerror = () => {
+                    console.log("MP3 file not detected or failed to load. Switching sound system to dynamic-synthesis fallback.");
+                    audioFileError = true;
+                };
+            }
+
+            window.addEventListener('hashchange', handleRouting);
+
+            setTimeout(() => {
+                skipAnimation();
+            }, 4500);
+        });
+
+        // SESSION AUTHENTICATION CONTROLLER
+        function checkExistingSession() {
+            const savedEnrollment = localStorage.getItem('student_enrollment');
+            if (savedEnrollment) {
+                applyLoginState(savedEnrollment);
+                loadProfileData(); 
+                handleRouting();
+            } else {
+                document.getElementById('login-screen').classList.remove('hidden');
+                document.getElementById('portal-main-layout').classList.add('hidden');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const enrollmentInput = document.getElementById('login-enrollment').value.trim();
+            const passwordInput = document.getElementById('login-password').value.trim();
+            const errorBox = document.getElementById('login-error-msg');
+
+            // Enrollment number verification bypass, default password is 'bsc@12'
+            if (passwordInput === 'bsc@12') {
+                errorBox.classList.add('hidden');
+                localStorage.setItem('student_enrollment', enrollmentInput);
+                applyLoginState(enrollmentInput);
+                loadProfileData(); 
+                handleRouting();
+            } else {
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        function applyLoginState(enrollment) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('portal-main-layout').classList.remove('hidden');
+
+            // Display enrollment dynamically across layout components
+            document.getElementById('display-sidebar-enrollment').textContent = enrollment;
+            document.getElementById('display-mobile-title').textContent = enrollment;
+            document.getElementById('report-roll').value = enrollment;
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('student_enrollment');
+            localStorage.removeItem('student_track');
+            localStorage.removeItem('student_semester');
+            document.getElementById('portal-main-layout').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('login-enrollment').value = "";
+            document.getElementById('login-password').value = "";
+        }
+
+        // PERSISTENCE MODULE & AUTOMATED TASK GENERATION ON LOAD
+        function loadProfileData() {
+            const track = localStorage.getItem('student_track') || 'B.Sc Geology Group';
+            const sem = localStorage.getItem('student_semester') || 'Semester I';
+            
+            document.getElementById('sidebar-academic-track').value = track;
+            document.getElementById('sidebar-current-semester').value = sem;
+            
+            triggerAIAutomationEngine(track, sem);
+        }
+
+        function onProfileChange() {
+            const track = document.getElementById('sidebar-academic-track').value;
+            const sem = document.getElementById('sidebar-current-semester').value;
+            
+            localStorage.setItem('student_track', track);
+            localStorage.setItem('student_semester', sem);
+            
+            triggerAIAutomationEngine(track, sem);
+        }
+
+        // HEURISTIC AI AUTOMATION CORE
+        // Automatically populates, syncs tasks and dynamically constructs context briefing without manual effort
+        function triggerAIAutomationEngine(track, semester) {
+            // 1. Auto-generate syllabus-aligned tasks
+            const automatedTasks = syllabusTasksDatabase[track]?.[semester] || [
+                "Review recommended syllabus chapters",
+                "Update practical laboratory logs"
+            ];
+
+            // Map database items to task model
+            dashboardTasks = automatedTasks.map((taskText, index) => ({
+                id: Date.now() + index,
+                text: taskText,
+                completed: false
+            }));
+
+            // 2. Render and calculate metrics
+            renderDashboardTasks();
+            updateProfileBriefing();
+        }
+
+        // HIGH-TECH AI SYNTHESIZER FALLBACK
+        // Generates a beautiful warm electronic space-chime locally using Browser Web Audio API
+        function playSynthChime() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                // Master Gain Control (Slow attack and smooth decay)
+                const masterGain = ctx.createGain();
+                masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+                masterGain.gain.exponentialRampToValueAtTime(0.4, ctx.currentTime + 0.4);
+                masterGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3.8);
+                masterGain.connect(ctx.destination);
+                
+                // Scientific harmonized frequency array (Cosmic Sci-Fi Major 9 chord)
+                const frequencies = [261.63, 329.63, 392.00, 493.88, 587.33];
+                
+                frequencies.forEach((freq, index) => {
+                    const osc = ctx.createOscillator();
+                    const oscGain = ctx.createGain();
+                    
+                    // Waveform layering for rich warm tone
+                    osc.type = index % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                    
+                    // Pitch bending vibration
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.002, ctx.currentTime + 1.2);
+                    
+                    oscGain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    oscGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3.2 - (index * 0.15));
+                    
+                    osc.connect(oscGain);
+                    oscGain.connect(masterGain);
+                    
+                    // Arpeggiated sequence trigger
+                    osc.start(ctx.currentTime + (index * 0.08));
+                    osc.stop(ctx.currentTime + 4);
+                });
+            } catch (e) {
+                console.warn("Web Audio API was blocked or unsupported:", e);
+            }
+        }
+
+        // Play intro audio sound (Triggered on first viewport click/keydown)
+        function playIntroAudio() {
+            if (audioPlayed) return; // Prevent double trigger
+            audioPlayed = true;
+
+            const audio = document.getElementById('intro-audio');
+            
+            // ALWAYS play the browser-synthesized chime to guarantee standard audio playback on any machine
+            playSynthChime();
+
+            // Try to play local file if present
+            if (audio) {
+                audio.volume = 0.8;
+                audio.play().catch(err => {
+                    console.log("Local MP3 file autoplay prevented or file not found. Fallback chime handled everything.");
+                });
+            }
+        }
+
+        // Autoplay chime trigger bound to initial viewport user click/touch coordinates
+        window.addEventListener('click', playIntroAudio, { once: true });
+        window.addEventListener('touchstart', playIntroAudio, { once: true });
+        window.addEventListener('keydown', playIntroAudio, { once: true });
+
+        // Cinematic Skip with clean fade-out transitions
+        function skipAnimation() {
+            const overlay = document.getElementById('animation-overlay');
+            const audio = document.getElementById('intro-audio');
+            
+            if (audio && !audioFileError) {
+                // Smooth volumetric transition step down
+                let fadeInterval = setInterval(() => {
+                    if (audio.volume > 0.1) {
+                        audio.volume -= 0.1;
+                    } else {
+                        clearInterval(fadeInterval);
+                        audio.pause();
+                        audio.currentTime = 0;
+                    }
+                }, 50);
+            }
+
+            if (overlay) {
+                overlay.classList.add('transition-opacity', 'duration-500', 'opacity-0');
+                setTimeout(() => overlay.remove(), 500);
+            }
+        }
+
+        // SPA Routing Handler
+        function handleRouting() {
+            if (!localStorage.getItem('student_enrollment')) return; // block hash navigation if unauthorized
+
+            const hash = window.location.hash.substring(1); 
+            const validSections = ['dashboard', 'college', 'ai', 'planner', 'share', 'deep_search', 'news', 'study', 'perf', 'focus', 'report'];
+            if (validSections.includes(hash)) {
+                switchTab(hash);
+            } else {
+                switchTab('dashboard'); 
+            }
+        }
+
+        // Switch Tabs & Updates Desktop Sidebar Navigation
+        function switchTab(tabId) {
+            const sections = ['dashboard', 'college', 'ai', 'planner', 'share', 'deep_search', 'news', 'study', 'perf', 'focus', 'report'];
+            sections.forEach(sec => {
+                const content = document.getElementById(`tab-content-${sec}`);
+                if (content) content.classList.add('hidden');
+                
+                const sidebarBtn = document.getElementById(`side-btn-${sec}`);
+                if (sidebarBtn) {
+                    sidebarBtn.className = "nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all";
+                }
+            });
+
+            const targetContent = document.getElementById(`tab-content-${tabId}`);
+            if (targetContent) targetContent.classList.remove('hidden');
+            
+            const targetSidebarBtn = document.getElementById(`side-btn-${tabId}`);
+            if (targetSidebarBtn) {
+                targetSidebarBtn.className = "nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white transition-all shadow-md";
+            }
+
+            if (tabId === 'share') {
+                loadSharedFiles();
+            }
+
+            if (window.location.hash !== `#${tabId}`) {
+                history.pushState(null, null, `#${tabId}`);
+            }
+        }
+
+        // Mobile drawer toggler
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        // Clock logic
+        function initClock() {
+            function update() {
+                const now = new Date();
+                const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('date-part').textContent = "📅 " + now.toLocaleDateString('en-US', dateOptions);
+                
+                let hours = now.getHours();
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; 
+                
+                document.getElementById('time-part').textContent = "🕒 " + String(hours).padStart(2, '0') + ':' + minutes + ':' + seconds + ' ' + ampm;
+            }
+            setInterval(update, 1000);
+            update();
+        }
+
+        // ACCESSIBILITY: THEME CHANGER
+        function toggleTheme(theme) {
+            const html = document.documentElement;
+            const body = document.getElementById('body-root');
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                body.classList.remove('bg-light-theme');
+                body.classList.add('bg-dark-theme', 'bg-slate-950');
+            } else {
+                html.classList.remove('dark');
+                body.classList.remove('bg-dark-theme', 'bg-slate-950');
+                body.classList.add('bg-light-theme');
+            }
+        }
+
+        // ACCESSIBILITY: FONT SCALING
+        function scaleFont(scale) {
+            const body = document.getElementById('body-root');
+            body.classList.remove('font-scale-100', 'font-scale-120', 'font-scale-140');
+            body.classList.add(`font-scale-${scale}`);
+        }
+
+        // UPGRADED AUTOMATED BRIEFING COMPONENT
+        // Generates dynamic advice, prompts, and automatically sets up search inputs
+        function updateProfileBriefing() {
+            const track = document.getElementById('sidebar-academic-track').value;
+            const sem = document.getElementById('sidebar-current-semester').value;
+            const briefingDiv = document.getElementById('ai-study-briefing');
+
+            const completedTasks = dashboardTasks.filter(t => t.completed).length;
+            const totalTasks = dashboardTasks.length;
+            const pct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+            let querySuggestion = "";
+            let trackInfo = "";
+            let dynamicHeuristicAdvice = "";
+            
+            if (track.includes("Geology")) {
+                querySuggestion = `Lucknow University B.Sc Geology syllabus for ${sem} crystallography & physical geology practical manual`;
+                dynamicHeuristicAdvice = "Ensure you cross-reference your optical axes specimens with structural maps. Crystal symmetry forms have priority.";
+                trackInfo = `
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-slate-700 dark:text-slate-300">
+                        <li>Initiate structural analysis modeling profiles for Crystallography fundamentals.</li>
+                        <li>Practice plotting three-point geological mapping calculations once weekly.</li>
+                        <li>Sync with department laboratories regarding structural hand specimen availability dates.</li>
+                    </ul>
+                `;
+            } else if (track.includes("Physics")) {
+                querySuggestion = `Lucknow University B.Sc Physics ${sem} mechanics, thermodynamics & optical calibration manual`;
+                dynamicHeuristicAdvice = "Focus heavily on error analysis and calibration metrics inside your physics practical journals.";
+                trackInfo = `
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-slate-700 dark:text-slate-300">
+                        <li>Prioritize experimental mechanics validations and structural calibration frameworks.</li>
+                        <li>Complete thermodynamic variable proofs before scheduled mid-term reviews.</li>
+                        <li>Verify physical optics instruments calibration with laboratory advisors.</li>
+                    </ul>
+                `;
+            } else {
+                querySuggestion = `Lucknow University B.Sc Mathematics ${sem} real analysis convergence limits matrix derivations`;
+                dynamicHeuristicAdvice = "Dedicate time to continuous functions proofs and matrix theorems. Consistent algebraic tracing is key.";
+                trackInfo = `
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-slate-700 dark:text-slate-300">
+                        <li>Dedicating 45 minutes daily to differential equation structural proofs.</li>
+                        <li>Consistently map out complex variables and real analysis limit matrices.</li>
+                        <li>Utilize cumulative problem sets in the campus library stack.</li>
+                    </ul>
+                `;
+            }
+
+            briefingDiv.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 font-bold px-2.5 py-1 rounded-lg">
+                            Track Status: ${sem} Dynamic Sync
+                        </span>
+                        <span class="text-[11px] text-slate-400">Completion Sync: <strong>${pct}%</strong></span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-slate-100">🎯 Automated Syllabus Tasks Checklist:</p>
+                        ${trackInfo}
+                        <p class="mt-3 text-xs italic text-blue-600 dark:text-blue-400 bg-blue-500/5 p-2 rounded-lg border border-blue-500/10">
+                            <strong>AI Automated Insight:</strong> ${dynamicHeuristicAdvice}
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                        <span class="text-xs font-bold text-blue-700 dark:text-blue-300 flex items-center gap-1.5 uppercase tracking-wider">
+                            <i data-lucide="globe" class="w-3.5 h-3.5"></i> Integrated Search Agent
+                        </span>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Dynamic queries forwarded instantly to peer-reviewed crawlers:</p>
+                        
+                        <div class="flex gap-2">
+                            <input type="text" id="briefing-perplexity-input" value="${querySuggestion}" class="flex-grow bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-800 dark:text-slate-200">
+                            <button onclick="launchBriefingPerplexity()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1 shrink-0 transition">
+                                <i data-lucide="search" class="w-3.5 h-3.5"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Action handler for dynamic Perplexity briefing search
+        function launchBriefingPerplexity() {
+            const input = document.getElementById('briefing-perplexity-input');
+            const q = input.value.trim();
+            if (!q) {
+                alert("Please type a scientific query to run.");
+                return;
+            }
+            window.open(`https://www.perplexity.ai/search?q=${encodeURIComponent(q)}`, '_blank');
+        }
+
+        // UPGRADED CONVERSATIONAL AI TERMINAL
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const container = document.getElementById('chat-messages');
+            const q = input.value.trim();
+            if (!q) return;
+
+            // Render student query bubble
+            container.innerHTML += `
+                <div class="flex items-end gap-2 justify-end max-w-[80%] ml-auto">
+                    <div class="bg-blue-600 text-white p-3 rounded-2xl rounded-tr-none">
+                        ${q}
+                    </div>
+                </div>
+            `;
+            input.value = "";
+            container.scrollTop = container.scrollHeight;
+
+            // Local response calculations based on keywords
+            setTimeout(() => {
+                let answer = "";
+                const lower = q.toLowerCase();
+                const track = document.getElementById('sidebar-academic-track').value;
+
+                if (lower.includes("geology") || lower.includes("fold") || lower.includes("mineralogy")) {
+                    answer = "Structural Geology Insights: Make sure to study Pleochroism under plane polars, and distinguish faults from folds based on brittle vs ductile shear dynamics.";
+                } else if (lower.includes("math") || lower.includes("equation") || lower.includes("calculus")) {
+                    answer = "Linear Algebra Tip: Review Eigenvalues derivation pathways, Euler-Cauchy limits, and verify Cayley-Hamilton square matrix integrations.";
+                } else if (lower.includes("physics") || lower.includes("mechanic")) {
+                    answer = "Physics Tip: Calibrate mechanics optical instruments, resolve thermodynamic variables limits, and check lab manual handbook indices.";
+                } else {
+                    answer = `Based on your profile (${track}): Keep focus on drawing practical manual diagrams, plotting data points, and verifying course registrations status.`;
+                }
+
+                container.innerHTML += `
+                    <div class="flex items-start gap-2 max-w-[80%]">
+                        <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl text-slate-700 dark:text-slate-300 rounded-tl-none">
+                            ${answer}
+                        </div>
+                    </div>
+                `;
+                container.scrollTop = container.scrollHeight;
+            }, 800);
+        }
+
+        // UPGRADED TO-DO TASKS WRITING WITH LIVE SCORE METRIC CALCULATION
+        function renderDashboardTasks() {
+            const list = document.getElementById('task-list');
+            list.innerHTML = "";
+            
+            dashboardTasks.forEach(task => {
+                list.innerHTML += `
+                    <li class="flex items-center justify-between py-2 border-b dark:border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" onchange="toggleTaskCompletion(${task.id})" ${task.completed ? 'checked' : ''} class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                            <span class="${task.completed ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-300'}">${task.text}</span>
+                        </div>
+                        <button onclick="deleteDashboardTask(${task.id})" class="text-red-500 hover:text-red-700 font-bold transition">Delete</button>
+                    </li>
+                `;
+            });
+
+            // Auto-update dashboard metrics
+            const completedCount = dashboardTasks.filter(t => t.completed).length;
+            const totalCount = dashboardTasks.length;
+            const rawPercentage = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+            
+            document.getElementById('task-completion-stat').textContent = `${rawPercentage}%`;
+        }
+
+        function addDashboardTask() {
+            const input = document.getElementById('new-task-desc');
+            const text = input.value.trim();
+            if (!text) return;
+            dashboardTasks.push({
+                id: Date.now(),
+                text: text,
+                completed: false
+            });
+            input.value = "";
+            renderDashboardTasks();
+            updateProfileBriefing();
+        }
+
+        function toggleTaskCompletion(id) {
+            const task = dashboardTasks.find(t => t.id === id);
+            if (task) task.completed = !task.completed;
+            renderDashboardTasks();
+            updateProfileBriefing();
+        }
+
+        function deleteDashboardTask(id) {
+            dashboardTasks = dashboardTasks.filter(t => t.id !== id);
+            renderDashboardTasks();
+            updateProfileBriefing();
+        }
+
+        // UPGRADED FLASHCARDS FLIPPER
+        function updateFlashcardUI() {
+            const indicator = document.getElementById('flashcard-indicator');
+            const text = document.getElementById('flashcard-text');
+            const card = flashcardsData[currentFlashcardIdx];
+
+            indicator.textContent = `${currentFlashcardIdx + 1} / ${flashcardsData.length}`;
+            text.textContent = flashcardFlipped ? card.a : card.q;
+        }
+
+        function flipFlashcard() {
+            flashcardFlipped = !flashcardFlipped;
+            updateFlashcardUI();
+        }
+
+        // FLASHCARDS NAVIGATION
+        function nextFlashcard() {
+            flashcardFlipped = false;
+            currentFlashcardIdx = (currentFlashcardIdx + 1) % flashcardsData.length;
+            updateFlashcardUI();
+        }
+
+        // PREVIOUS FLASHCARD
+        function prevFlashcard() {
+            flashcardFlipped = false;
+            currentFlashcardIdx = (currentFlashcardIdx - 1 + flashcardsData.length) % flashcardsData.length;
+            updateFlashcardUI();
+        }
+
+        // PLANNING AI GENERATORS
+        function generateStudyPack() {
+            const topic = document.getElementById('planner-topic').value.trim();
+            const mode = document.querySelector('input[name="study_mode"]:checked').value;
+            const outputWrapper = document.getElementById('planner-output-wrapper');
+            const outputBox = document.getElementById('planner-output');
+
+            if (!topic) {
+                alert("Please specify a topic or chapter keyword.");
+                return;
+            }
+
+            const prompt = `Create a ${mode} revision setup with flashcards for topic: ${topic}`;
+            const result = executeAcademicAI(prompt);
+
+            outputWrapper.classList.remove('hidden');
+            outputBox.textContent = result;
+        }
+
+        // PERPLEXITY LIVE ROUTING LINKS
+        function launchPerplexitySearch() {
+            const queryInput = document.getElementById('perplexity-search-query');
+            const q = queryInput.value.trim();
+            if (!q) {
+                alert("Please type a scientific question to run.");
+                return;
+            }
+            window.open(`https://www.perplexity.ai/search?q=${encodeURIComponent(q)}`, '_blank');
+        }
+
+        // MULTIMEDIA YOUTUBE DIRECT HANDSHAKE
+        function launchYoutubeSearch() {
+            const queryInput = document.getElementById('youtube-query');
+            const q = queryInput.value.trim();
+            if (!q) {
+                alert("Please type a search query first.");
+                return;
+            }
+            window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, '_blank');
+        }
+
+        // MOCK LU UNIVERSITY DATABASE FEEDS
+        function queryLiveDatabaseFeed() {
+            const spinner = document.getElementById('notices-loading-spinner');
+            const list = document.getElementById('notices-list');
+            const standby = document.getElementById('analysis-standby');
+            const readyBox = document.getElementById('analysis-ready-box');
+            
+            spinner.classList.remove('hidden');
+            list.innerHTML = "";
+            standby.classList.remove('hidden');
+            readyBox.classList.add('hidden');
+
+            setTimeout(() => {
+                spinner.classList.add('hidden');
+                activeScrapedNotices = [
+                    "B.Sc Semester V Practical Examination Schedule Declared",
+                    "Notification Regarding Postponement of Minor Elective Evaluations",
+                    "Syllabus Index Adjustments and Curated Reference Notes Guidelines",
+                    "Institutional Outstanding Academic Registration Clearances - Final Date",
+                    "Mid-Term Performance Cumulative Appraisal Review Plan 2026",
+                    "Departmental Workshop: Advanced Applications in Petrography Analysis"
+                ];
+
+                let html = "";
+                activeScrapedNotices.forEach(notice => {
+                    html += `
+                        <div class="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl">
+                            <span class="text-[10px] text-blue-600 dark:text-blue-400 font-bold block uppercase tracking-wider">🔗 Verified Notice Link</span>
+                            <p class="text-xs text-slate-800 dark:text-slate-200 font-semibold mt-1">${notice}</p>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+
+                standby.classList.add('hidden');
+                readyBox.classList.remove('hidden');
+            }, 1200);
+        }
+
+        // LOCAL AI BULLETINS COGNITIVE ANALYST
+        function analyzeNotices() {
+            const output = document.getElementById('notice-analysis-output');
+            output.classList.remove('hidden');
+            output.textContent = "Analyzing notice database content logs...\n\n";
+
+            setTimeout(() => {
+                output.textContent = `### 🤖 Compliance & Notice Analysis Report\n\n` +
+                    `1. **Evaluations Focus**: 3 current publications relate immediately to academic schedules (Semester V examinations, mid-term plans, and minor elective changes).\n` +
+                    `2. **Financial Deadlines**: Urgent final date notice requires immediate student clearance actions.\n` +
+                    `3. **Developmental Actionable Item**: Technical petrography practical operations listed represent highly recommended participation workshops.`;
+            }, 1000);
+        }
+
+        // PERFORMANCE CALCULATOR (SGPA)
+        function calculateSGPA() {
+            const c1 = parseInt(document.getElementById('sgpa-core-1').value);
+            const c2 = parseInt(document.getElementById('sgpa-core-2').value);
+            const prac = parseInt(document.getElementById('sgpa-prac').value);
+            const elect = parseInt(document.getElementById('sgpa-elective').value);
+
+            const totalPoints = (c1 * 4) + (c2 * 4) + (prac * 2) + (elect * 2);
+            const sgpa = totalPoints / 12;
+
+            const resultBox = document.getElementById('sgpa-result-box');
+            const outputText = document.getElementById('sgpa-output-text');
+
+            resultBox.classList.remove('hidden');
+            outputText.textContent = `Projected SGPA Estimate: ${sgpa.toFixed(2)} / 10.00`;
+        }
+
+        // LOCAL POMODORO TIMER SLIDER CONTROL
+        function onTimerSliderChange(val) {
+            document.getElementById('timer-val').textContent = val;
+            if (!pomodoroInterval) { 
+                pomodoroTotalSeconds = val * 60;
+                pomodoroSecondsLeft = pomodoroTotalSeconds;
+                updatePomodoroDisplay();
+            }
+        }
+
+        function startPomodoro() {
+            clearInterval(pomodoroInterval);
+            const durationMins = parseInt(document.getElementById('timer-duration').value);
+            
+            if (pomodoroSecondsLeft <= 0) {
+                pomodoroTotalSeconds = durationMins * 60;
+                pomodoroSecondsLeft = pomodoroTotalSeconds;
+            }
+
+            updatePomodoroDisplay();
+
+            pomodoroInterval = setInterval(() => {
+                pomodoroSecondsLeft--;
+                if (pomodoroSecondsLeft <= 0) {
+                    clearInterval(pomodoroInterval);
+                    pomodoroSecondsLeft = 0;
+                    alert("Focus session completed! Take a short break.");
+                }
+                updatePomodoroDisplay();
+            }, 1000);
+        }
+
+        // STAND DOWN TIMER
+        function stopPomodoro() {
+            clearInterval(pomodoroInterval);
+            pomodoroInterval = null;
+            const durationMins = parseInt(document.getElementById('timer-duration').value);
+            pomodoroTotalSeconds = durationMins * 60;
+            pomodoroSecondsLeft = pomodoroTotalSeconds;
+            updatePomodoroDisplay();
+        }
+
+        function updatePomodoroDisplay() {
+            const mins = Math.floor(pomodoroSecondsLeft / 60);
+            const secs = pomodoroSecondsLeft % 60;
+            document.getElementById('clock-display').textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const percent = pomodoroTotalSeconds > 0 ? (pomodoroSecondsLeft / pomodoroTotalSeconds) * 100 : 100;
+            document.getElementById('timer-progress').style.width = `${percent}%`;
+        }
+
+        // COMPLIANCE TELEMETRY TICKET EMAIL DISPATCH SYSTEM
+        function handleEscalation(event) {
+            event.preventDefault();
+            const roll = document.getElementById('report-roll').value.trim();
+            const category = document.getElementById('report-category').value;
+            const desc = document.getElementById('report-desc').value.trim();
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+
+            if (!roll || !desc) {
+                alert("Please fill out both your identification number and context narrative.");
+                return;
+            }
+
+            // Show interactive loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending Ticket...";
+
+            // Send real-time email dispatch via FormSubmit AJAX service
+            fetch("https://formsubmit.co/ajax/krishna5689@outlook.in", {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    "Student Enrollment": roll,
+                    "Issue Category": category,
+                    "Detailed Description": desc,
+                    "_subject": `🚨 Support Escalation: ${category} (${roll})`,
+                    "_captcha": "false" 
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Hide form and display success UI
+                    document.getElementById('escalation-form').classList.add('hidden');
+                    document.getElementById('report-success').classList.remove('hidden');
+                } else {
+                    alert("Unable to dispatch email. Please try again later.");
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Submit Formal Ticket";
+                }
+            })
+            .catch(error => {
+                console.error("Transmission error:", error);
+                alert("A connection error occurred. Please verify your network parameters.");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit Formal Ticket";
+            });
+        }
+
+        // LOCAL HEURISTICS AI FALLBACK
+        function executeAcademicAI(prompt, systemContext = "") {
+            const lower = prompt.toLowerCase();
+            const track = document.getElementById('sidebar-academic-track').value;
+            const sem = document.getElementById('sidebar-current-semester').value;
+
+            if (lower.includes("plan") || lower.includes("schedule") || lower.includes("calendar")) {
+                return `### 📅 Recommended Weekly Study Structure (${track})\n` +
+                       `*(Heuristic Simulation Answer)*\n\n` +
+                       `* **Day 1-2**: Focus on primary core subjects. Read 1 key paper/chapter.\n` +
+                       `* **Day 4-3**: Practical review. Work on mathematics assignments or diagram plotting.\n` +
+                       `* **Day 5**: Active recall session. Generate 5 self-assessment questions.\n` +
+                       `* **Weekend**: Cumulative review and problem solving.`;
+            } else {
+                return `### 🎓 Academic Support Response\n` +
+                       `*(Heuristic Simulation Answer)*\n\n` +
+                       `Based on your academic profile (${track} | ${sem}):\n` +
+                       `* Prioritize clarifying practical diagrams first.\n` +
+                       `* Verify course registration with faculty structures weekly.`;
+            }
+        }
+
+        // --- GLOBAL CLOUD FILE SHARING CONTROLLERS (FIXED WITH DOUBLE-UPLOAD FALLBACK METHOD) ---
+
+        const MAX_UPLOAD_LIMIT_BYTES = 1024 * 1024 * 1024; // Exactly 1 GB in bytes
+
+        // Fetch shared files metadata from free cloud DB
+        async function loadSharedFiles() {
+            const tbody = document.getElementById('shared-files-table-body');
+            const countBadge = document.getElementById('shared-files-count');
+            if (tbody) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400 italic">⏳ Loading global database stack...</td></tr>`;
+            }
+
+            try {
+                const response = await fetch(KVDB_DATABASE_URL);
+                if (response.ok) {
+                    const data = await response.json();
+                    sharedFiles = Array.isArray(data) ? data : [];
+                } else if (response.status === 404) {
+                    // Empty list if db key is not initialized yet
+                    sharedFiles = [];
+                }
+            } catch (error) {
+                console.error("Cloud DB fetch error:", error);
+                // Fallback local memory
+                const saved = localStorage.getItem('local_fallback_shared_files');
+                sharedFiles = saved ? JSON.parse(saved) : [];
+            }
+            renderSharedFilesList();
+        }
+
+        // Document selection indicator with immediate 1 GB size check
+        document.getElementById('share-file-input')?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.size > MAX_UPLOAD_LIMIT_BYTES) {
+                    alert("❌ Select Limit Warning: This file size exceeds the 1 GB maximum limit. Please select a smaller document.");
+                    e.target.value = ""; // Reset file selection
+                    document.getElementById('file-label').textContent = "Click or Drag & Drop File (Max 1 GB)";
+                    return;
+                }
+                document.getElementById('file-label').textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            }
+        });
+
+        // FIXED DUAL-UPLOAD: Tries standard TmpFiles (100% CORS allowed) first, and falls back automatically to PixeldrainPUT stream
+        async function uploadSharedFile(event) {
+            event.preventDefault();
+            const titleInput = document.getElementById('share-file-title');
+            const fileInput = document.getElementById('share-file-input');
+            const submitBtn = document.getElementById('upload-submit-btn');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Please select a file to upload.");
+                return;
+            }
+
+            // Check if selected file exceeds 1 GB limit
+            if (file.size > MAX_UPLOAD_LIMIT_BYTES) {
+                alert("❌ Upload Blocked: This file size exceeds the 1 GB maximum allowed limit. Please select a smaller document.");
+                fileInput.value = "";
+                document.getElementById('file-label').textContent = "Click or Drag & Drop File (Max 1 GB)";
+                return;
+            }
+
+            const title = titleInput.value.trim();
+            const uploaderName = localStorage.getItem('student_enrollment') || "Student";
+            const sizeString = file.size > 1024 * 1024 
+                ? `${(file.size / (1024 * 1024)).toFixed(1)} MB` 
+                : `${(file.size / 1024).toFixed(0)} KB`;
+
+            // Set UI loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="inline-block animate-spin mr-1">🔄</span> Uploading to Cloud...`;
+
+            try {
+                let downloadUrl = "";
+                let uploadSuccess = false;
+
+                // 1. Attempt 1: Standard POST with TmpFiles.org (100% CORS-friendly for browser clients, max 100 MB)
+                if (file.size <= 100 * 1024 * 1024) {
+                    try {
+                        const uploadFormData = new FormData();
+                        uploadFormData.append('file', file);
+
+                        const response = await fetch("https://tmpfiles.org/api/v1/upload", {
+                            method: 'POST',
+                            body: uploadFormData
+                        });
+
+                        if (response.ok) {
+                            const result = await response.json();
+                            if (result.status === "success" && result.data && result.data.url) {
+                                // Convert display page URL to direct download URL (e.g. tmpfiles.org/abc to tmpfiles.org/dl/abc)
+                                downloadUrl = result.data.url.replace("tmpfiles.org/", "tmpfiles.org/dl/");
+                                uploadSuccess = true;
+                                console.log("Upload succeeded via TmpFiles.org CORS channel.");
+                            }
+                        }
+                    } catch (postErr) {
+                        console.warn("TmpFiles upload failed. Falling back to Pixeldrain stream protocol...", postErr);
+                    }
+                }
+
+                // 2. Attempt 2: Fallback Binary PUT stream to Pixeldrain (for files > 100MB or as secure backup)
+                if (!uploadSuccess) {
+                    try {
+                        const putUrl = "https://pixeldrain.com/api/file/" + encodeURIComponent(file.name);
+                        const response = await fetch(putUrl, {
+                            method: 'PUT',
+                            body: file
+                        });
+
+                        if (response.ok) {
+                            const uploadData = await response.json();
+                            if (uploadData.success && uploadData.id) {
+                                downloadUrl = `https://pixeldrain.com/api/file/${uploadData.id}`;
+                                uploadSuccess = true;
+                                console.log("Upload succeeded via fallback Pixeldrain PUT stream.");
+                            }
+                        }
+                    } catch (putErr) {
+                        console.warn("Pixeldrain PUT stream failed:", putErr);
+                    }
+                }
+
+                if (!uploadSuccess || !downloadUrl) {
+                    throw new Error("Both high-speed upload protocols returned failure codes from the storage cluster.");
+                }
+
+                // Step 2: Retrieve current global file list from KVDB to prevent concurrency overwrites
+                let latestCloudList = [];
+                try {
+                    const dbGet = await fetch(KVDB_DATABASE_URL);
+                    if (dbGet.ok) {
+                        const parsed = await dbGet.json();
+                        latestCloudList = Array.isArray(parsed) ? parsed : [];
+                    }
+                } catch (e) {
+                    latestCloudList = sharedFiles;
+                }
+
+                // Append new record
+                const newRecord = {
+                    id: Date.now(),
+                    title: title,
+                    fileName: file.name,
+                    size: sizeString,
+                    uploader: uploaderName,
+                    downloadUrl: downloadUrl,
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                };
+
+                latestCloudList.unshift(newRecord);
+
+                // Step 3: Write metadata list back to KVDB endpoint
+                const dbPut = await fetch(KVDB_DATABASE_URL, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(latestCloudList)
+                });
+
+                if (!dbPut.ok) {
+                    throw new Error("Database syncing failed");
+                }
+
+                // Update runtime memory
+                sharedFiles = latestCloudList;
+                localStorage.setItem('local_fallback_shared_files', JSON.stringify(sharedFiles));
+
+                // Clear input form
+                titleInput.value = "";
+                fileInput.value = "";
+                document.getElementById('file-label').textContent = "Click or Drag & Drop File (Max 1 GB)";
+
+                alert("🎉 Success! Your file has been safely uploaded to the global cloud stack. Other students can sync and download it instantly.");
+                renderSharedFilesList();
+
+            } catch (error) {
+                console.error("Cloud transmission error:", error);
+                alert("❌ Upload failed. Please make sure your file size is reasonable, network connection is active and try again.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `Upload & Share Globally`;
+            }
+        }
+
+        // Render dynamic global shared documents
+        function renderSharedFilesList() {
+            const tbody = document.getElementById('shared-files-table-body');
+            const countBadge = document.getElementById('shared-files-count');
+            if (!tbody) return;
+
+            tbody.innerHTML = "";
+            countBadge.textContent = `${sharedFiles.length} Files`;
+
+            if (sharedFiles.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400 italic">No global files uploaded yet. Be the first to share your notes!</td></tr>`;
+                return;
+            }
+
+            sharedFiles.forEach(file => {
+                const dateStr = file.date ? `<span class="text-[9px] text-slate-400 block">${file.date}</span>` : '';
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-950/40">
+                        <td class="p-3">
+                            <span class="font-bold text-slate-800 dark:text-slate-200 block text-xs">${file.title}</span>
+                            <span class="text-[10px] text-slate-400 block font-mono">${file.fileName}</span>
+                            ${dateStr}
+                        </td>
+                        <td class="p-3 font-medium text-slate-600 dark:text-slate-400 text-xs">${file.uploader}</td>
+                        <td class="p-3 text-slate-400 text-xs">${file.size}</td>
+                        <td class="p-3 text-right">
+                            <a href="${file.downloadUrl}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950 dark:hover:bg-blue-900 text-blue-600 dark:text-blue-300 font-bold rounded-lg transition text-[10px]">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
+                            </a>
+                        </td>
+                    </tr>
+                `;
+            });
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
